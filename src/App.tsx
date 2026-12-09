@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, FormEvent, ReactNode } from 'react'
 import Lenis from 'lenis'
 import { motion, AnimatePresence, MotionConfig } from 'motion/react'
@@ -12,8 +12,6 @@ import {
 import './SignalField.css'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const GlossyCardScene = lazy(() => import('./GlossyCardScene'))
 
 type Project = {
   name: string
@@ -141,23 +139,7 @@ function AdminPanel() {
   )
 }
 
-function DigitalIdPage() {
-  useEffect(() => {
-    const previousTitle = document.title
-    document.title = 'Raghav Pokar | Digital ID'
-    return () => { document.title = previousTitle }
-  }, [])
-
-  return (
-    <main className="digital-id-page">
-      <Suspense fallback={null}><GlossyCardScene /></Suspense>
-      <p>DRAG TO ROTATE &amp; TWIST / CLICK TO FLIP / SCAN QR TO OPEN PORTFOLIO</p>
-    </main>
-  )
-}
-
 function App() {
-  const isIdPage = window.location.pathname === '/' || window.location.pathname === '/id'
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
@@ -169,7 +151,7 @@ function App() {
   const modalCloseRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    if (window.location.pathname === '/admin' || isIdPage) return
+    if (window.location.pathname === '/admin') return
     const observer = new IntersectionObserver((entries) => {
       const current = entries
         .filter((entry) => entry.isIntersecting)
@@ -181,10 +163,10 @@ function App() {
       .filter((section): section is HTMLElement => section !== null)
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
-  }, [isIdPage])
+  }, [])
 
   useEffect(() => {
-    if (window.location.pathname === '/admin' || isIdPage) return
+    if (window.location.pathname === '/admin') return
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const lenis = reducedMotion ? null : new Lenis({ duration: 1.1, smoothWheel: true })
     let raf = 0
@@ -217,7 +199,7 @@ function App() {
       })
     })
     return () => { cancelAnimationFrame(raf); lenis?.destroy(); context.revert(); ScrollTrigger.getAll().forEach((trigger) => trigger.kill()) }
-  }, [isIdPage])
+  }, [])
 
   const copy = async (value: string, label: string) => {
     setCopyStatus('')
@@ -291,7 +273,6 @@ function App() {
     }
   }, [selectedProject])
 
-  if (isIdPage) return <DigitalIdPage />
   if (window.location.pathname === '/admin') return <AdminPanel />
 
   return (

@@ -4,7 +4,7 @@ An editorial React portfolio for Raghav Pokar, backed by the existing Express an
 
 ## Design direction
 
-The portfolio follows the supplied black-and-gold reference: a dark editorial canvas, warm metallic highlights, glass-like surfaces, and responsive top navigation. The interactive Three.js digital ID card is the homepage (`/`) and remains available at `/id`; the full portfolio is at `/portfolio`. The card uses the supplied portrait, pointer/touch and keyboard controls, a moving gloss pass, and a reduced-motion/static fallback. Two broad, silky black straps with white Raghav Pokar lettering enter from above, meet the card in a V shape, and flex/twist with motion and card rotation. The reverse displays a QR code that opens the full portfolio on the current site origin. Project, contact, social, resume-status, and admin/API behavior remain part of the existing React/Express application.
+The portfolio follows the supplied black-and-gold reference: a dark editorial canvas, warm metallic highlights, glass-like surfaces, and responsive top navigation. The full portfolio is the homepage (`/`) and is also available at `/portfolio`. Project, contact, social, resume-status, and admin/API behavior remain part of the existing React/Express application.
 
 Space Grotesk, Inter and IBM Plex Mono load from Google Fonts with system fallbacks. The source-by-source design research, access limitations, selected direction and performance/accessibility decisions are in [DESIGN-RESEARCH-2026.md](./DESIGN-RESEARCH-2026.md).
 
@@ -17,9 +17,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173` for the digital ID card.
-
-Open `http://localhost:5173/portfolio` for the full portfolio. `/id` is an alias for the digital ID card.
+Open `http://localhost:5173/` for the full portfolio. `/portfolio` is an alias route.
 
 Backend:
 
