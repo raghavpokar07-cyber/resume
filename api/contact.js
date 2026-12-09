@@ -40,8 +40,15 @@ app.use(async (req, res) => {
   const smtpUser = process.env.SMTP_USERNAME || process.env.SMTP_USER
   const smtpPassword = process.env.SMTP_PASSWORD || process.env.SMTP_PASS
   const smtpFrom = process.env.SMTP_FROM_EMAIL || process.env.SMTP_FROM || smtpUser
-  if (!process.env.SMTP_HOST || !smtpUser || !smtpPassword) {
-    return res.status(503).json({ message: 'Email delivery is not configured. Please use the email link instead.' })
+  const missingSettings = []
+  if (!process.env.SMTP_HOST) missingSettings.push('SMTP_HOST')
+  if (!smtpUser) missingSettings.push('SMTP_USERNAME')
+  if (!smtpPassword) missingSettings.push('SMTP_PASSWORD')
+  if (missingSettings.length) {
+    console.error(`Email delivery is not configured. Missing environment variables: ${missingSettings.join(', ')}`)
+    return res.status(503).json({
+      message: `Email delivery is not configured. Missing Vercel variables: ${missingSettings.join(', ')}. Add them to Production and redeploy.`,
+    })
   }
 
   const smtpPort = Number(process.env.SMTP_PORT || 587)
