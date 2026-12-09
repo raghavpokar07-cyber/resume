@@ -42,7 +42,7 @@ Never commit `.env` or use the example as real credentials.
 
 ## Resume
 
-Place the real PDF at `public/Raghav-Pokar-Resume.pdf` only after the original file is available. The interface intentionally shows resume status as pending until the actual file exists.
+The public resume PDF is served from `public/Raghav-Pokar-Resume.pdf` and is available from the portfolio's resume links.
 
 ## API
 

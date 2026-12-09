@@ -7,7 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   ArrowDown, ArrowUpRight, Code2,
   Mail, Phone, MapPin, Menu, X, ExternalLink, Download,
-  Copy, Check, Shield, BrainCircuit, Send, FileText
+  Copy, Check, Shield, BrainCircuit, Send
 } from 'lucide-react'
 import './SignalField.css'
 
@@ -333,7 +333,7 @@ function App() {
           </div>
           <div className="hero-actions">
             <button className="primary-button" onClick={() => scrollTo('work')}>Explore My Work <ArrowDown size={17} /></button>
-            <button className="ghost-button" type="button" onClick={() => scrollTo('resume')}>Resume Pending <FileText size={16} /></button>
+            <a className="ghost-button" href="/Raghav-Pokar-Resume.pdf" download="Raghav-Pokar-Resume.pdf">Download Resume <Download size={16} /></a>
           </div>
           <div className="hero-socials">
             {socialLinks.map(({ label, href }) => (
@@ -460,7 +460,7 @@ function App() {
         <section id="resume" className="section resume-section">
           <Reveal>
             <p className="section-index">05 / RESUME</p>
-            <div className="resume-banner"><div><h2>Want the complete<br /><span>picture?</span></h2><p>Resume upload pending. <strong>Raghav-Pokar-Resume.pdf</strong> will be available after the original PDF is uploaded.</p></div><button className="primary-button" type="button" disabled title="Resume PDF has not been uploaded">Resume Pending <Download size={17} /></button></div>
+            <div className="resume-banner"><div><h2>Want the complete<br /><span>picture?</span></h2><p>Download my resume for a closer look at my experience and skills. <strong>Raghav-Pokar-Resume.pdf</strong></p></div><a className="primary-button" href="/Raghav-Pokar-Resume.pdf" download="Raghav-Pokar-Resume.pdf">Download Resume <Download size={17} /></a></div>
           </Reveal>
         </section>
 
