@@ -1,11 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/id",
-      "destination": "/",
-      "permanent": true
-    }
-  ],
   "rewrites": [
     {
       "source": "/(.*)",
