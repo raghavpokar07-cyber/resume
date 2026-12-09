@@ -62,12 +62,12 @@ The public resume PDF is served from `public/Raghav-Pokar-Resume.pdf` and is ava
 
 ## Deployment
 
-### Vercel frontend
+### Vercel
 
-Set `VITE_API_URL` to the deployed API base URL. Deploy with build command `npm run build` and output directory `dist`.
+Deploy with build command `npm run build` and output directory `dist`. The contact form uses the `/api/contact` Vercel function in this repository, so it does not need `VITE_API_URL`. Add the SMTP variables from `.env.example` (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_FROM_EMAIL`) and optionally `CONTACT_TO` to the Vercel project's environment variables, then redeploy. Keep SMTP credentials private.
 
 ### Render or Railway backend
 
-Set the variables from `.env.example`, set `CORS_ORIGIN` to the deployed Vercel origin, and start with `npm run server`.
+For the remaining Express API and admin features, set the variables from `.env.example`, set `CORS_ORIGIN` to the deployed Vercel origin, and start with `npm run server`. Set `VITE_API_URL` to that backend's public base URL only if those features are needed.
 
 Configure SMTP variables to deliver contact-form emails. Messages are emailed directly and are not saved by this portfolio. MongoDB is optional and only needed for database-backed admin project features.

@@ -238,7 +238,10 @@ function App() {
     setSubmitMessage('')
     const form = new FormData(formElement)
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/contact`, {
+      const apiUrl = import.meta.env.DEV
+        ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/contact`
+        : '/api/contact'
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(form)),
