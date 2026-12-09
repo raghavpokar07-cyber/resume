@@ -1610,11 +1610,50 @@ footer div a:hover { color: #efbf68; }
 }
 @media (max-width: 760px) {
   .brand { font-size: 12px; }
-  .hero-section { min-height: 810px; padding: 132px 26px 142px; }
-  .hero-copy { max-width: 100%; text-align: left; }
-  .availability { justify-content: flex-start; }
-  .hero-bottom h2 { margin-inline: 0; }
-  .hero-actions { right: 26px; bottom: 28px; left: 26px; }
+  .hero-section {
+    display: flex;
+    min-height: max(700px, 100svh);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: max(104px, calc(84px + env(safe-area-inset-top))) 26px 38px;
+  }
+  .hero-copy {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    text-align: center;
+    transform: none;
+  }
+  .availability, .eyebrow { justify-content: center; text-align: center; }
+  .hero-name { margin-inline: auto; }
+  .hero-bottom { text-align: center; }
+  .hero-bottom p, .hero-bottom h2 { margin-inline: auto; }
+  .hero-actions {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+  }
+  .hero-actions .primary-button { flex: 0 1 320px; min-height: 52px; }
+  .hero-socials {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+  }
   .section { padding: 78px 25px; scroll-margin-top: 78px; }
   .about-layout { grid-template-columns: 1fr; gap: 30px; }
   .about-copy { padding: 24px 0 0; border-top: 1px solid rgba(214, 160, 75, .42); border-left: 0; }
@@ -1630,5 +1669,6 @@ footer div a:hover { color: #efbf68; }
   .nav-wrap { width: calc(100% - 24px); }
   .section { padding-right: 21px; padding-left: 21px; }
   .hero-section { padding-inline: 21px; }
-  .hero-actions { right: 21px; left: 21px; }
+  .hero-name { font-size: clamp(54px, 17.5vw, 68px); }
+  .hero-name-last { margin-left: clamp(16px, 5vw, 26px); }
 }
